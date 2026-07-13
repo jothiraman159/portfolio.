@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jothiraman Sethupathy | Portfolio</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0d1117;
+color:white;
+}
+
+header{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+padding:20px 8%;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00d9ff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#00d9ff;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:160px 8%;
+min-height:100vh;
+}
+
+.left{
+width:55%;
+}
+
+.left h3{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.left h1{
+font-size:60px;
+color:#00d9ff;
+margin-bottom:15px;
+}
+
+.left h2{
+font-size:35px;
+margin-bottom:20px;
+}
+
+.left p{
+font-size:18px;
+line-height:30px;
+margin-bottom:35px;
+color:#cfcfcf;
+}
+
+.right{
+width:40%;
+display:flex;
+justify-content:center;
+}
+
+.right img{
+width:370px;
+height:370px;
+border-radius:50%;
+border:8px solid #00d9ff;
+object-fit:cover;
+box-shadow:0 0 40px #00d9ff;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+}
+
+.btn{
+background:#00d9ff;
+color:black;
+padding:15px 30px;
+text-decoration:none;
+font-weight:bold;
+border-radius:50px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+.btn2{
+border:2px solid #00d9ff;
+padding:15px 30px;
+text-decoration:none;
+color:white;
+border-radius:50px;
+transition:.3s;
+}
+
+.btn2:hover{
+background:#00d9ff;
+color:black;
+}
+
+section{
+padding:100px 8%;
+}
+
+section h2{
+font-size:40px;
+margin-bottom:40px;
+text-align:center;
+color:#00d9ff;
+}
+
+.card{
+background:#161b22;
+padding:30px;
+margin-bottom:30px;
+border-radius:15px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px #00d9ff;
+}
+
+.project{
+background:#161b22;
+padding:25px;
+border-radius:15px;
+margin-bottom:25px;
+transition:.4s;
+}
+
+.project:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px cyan;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+}
+
+.skills span{
+background:#00d9ff;
+color:black;
+padding:15px 30px;
+border-radius:40px;
+font-weight:bold;
+transition:.3s;
+}
+
+.skills span:hover{
+transform:scale(1.1);
+}
+
+#contact p{
+text-align:center;
+margin:15px 0;
+font-size:18px;
+}
+
+#contact a{
+color:#00d9ff;
+text-decoration:none;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#111;
+margin-top:50px;
+}
+
+footer p{
+color:#aaa;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column-reverse;
+text-align:center;
+}
+
+.left{
+width:100%;
+}
+
+.right{
+width:100%;
+margin-bottom:40px;
+}
+
+.right img{
+width:260px;
+height:260px;
+}
+
+.left h1{
+font-size:40px;
+}
+
+.left h2{
+font-size:24px;
+}
+
+.buttons{
+justify-content:center;
+flex-wrap:wrap;
+}
+
+nav ul{
+display:none;
+}
+
+}
+.active{
+
+color:#00d9ff !important;
+
+}
+
+.card,
+.project,
+.skills span{
+
+opacity:0;
+
+transform:translateY(60px);
+
+transition:1s;
+
+}
+
+.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.topBtn{
+
+position:fixed;
+
+bottom:30px;
+
+right:30px;
+
+width:50px;
+
+height:50px;
+
+border:none;
+
+border-radius:50%;
+
+background:#00d9ff;
+
+font-size:24px;
+
+cursor:pointer;
+
+display:none;
+
+font-weight:bold;
+
+box-shadow:0 0 15px cyan;
+
+transition:.3s;
+
+}
+
+.topBtn:hover{
+
+transform:scale(1.1);
+
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<h2 class="logo">Jothiraman</h2>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="left">
+
+<h3>Hello, I'm</h3>
+
+<h1>JOTHIRAMAN SETHUPATHY</h1>
+
+<h2>Aspiring Software Engineer</h2>
+
+<p>
+
+BE Computer Science Engineering student passionate about Web Development, Python and UI/UX Design.
+
+</p>
+
+<div class="buttons">
+
+<a href="resume.pdf" download class="btn">Download Resume</a>
+
+<a href="#contact" class="btn2">Contact Me</a>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<img src="profile.jpg">
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<p>
+
+I am a Computer Science Engineering pre-final year student with knowledge in Python, Web Development and UI/UX Design. I enjoy creating user-friendly web applications and continuously improving my technical skills through internships and projects.
+
+</p>
+
+</section>
+
+<section id="education">
+
+<h2>Education</h2>
+
+<div class="card">
+
+<h3>B.E Computer Science Engineering</h3>
+
+<p>Fatima Michael College of Engineering & Technology</p>
+
+<p>2023 - 2027</p>
+
+<p>CGPA : 7.5</p>
+
+</div>
+
+<div class="card">
+
+<h3>12th Standard</h3>
+
+<p>Mother Theresa Matric Hr Sec School</p>
+
+<p>65%</p>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2>Experience</h2>
+
+<div class="card">
+
+<h3>Android App Development Intern</h3>
+
+<p>Dec 2025 - Jan 2026</p>
+
+</div>
+
+<div class="card">
+
+<h3>PHP Web Development Intern</h3>
+
+<p>Phoenix Softech</p>
+
+<p>Jul 2025 - Aug 2025</p>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="project">
+
+<h3>Smart College Management System</h3>
+
+<p>HTML CSS JavaScript</p>
+
+<a href="https://college-managem.netlify.app/" target="_blank" class="btn">
+View Project
+</a>
+
+</div>
+
+<div class="project">
+
+<h3>Billing Management System</h3>
+
+<p>HTML CSS JavaScript</p>
+
+<a href="https://YOUR-BILLING-LINK.netlify.app/" target="_blank" class="btn">
+View Project
+</a>
+
+</div>
+
+<div class="project">
+
+<h3>CGPA Calculator</h3>
+
+<p>Responsive Web Application</p>
+
+<a href="https://cgpa-calculat.netlify.app/" target="_blank" class="btn">
+View Project
+</a>
+
+</div>
+
+</section><section id="skills">
+
+<h2>Skills</h2>
+
+<div class="skills">
+
+<span>HTML</span>
+
+<span>CSS</span>
+
+<span>JavaScript</span>
+
+<span>Python</span>
+
+<span>UI/UX</span>
+
+<span>Web Design</span>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>Email : jothiraman159@gmail.com</p>
+
+<p>Phone : +91 9566943231</p>
+
+<p>Location : Madurai, Tamil Nadu</p>
+
+<p>
+
+<a href="https://www.linkedin.com/in/jothiraman-sethupathy-34ab07347">
+
+LinkedIn
+
+</a>
+
+</p>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Jothiraman Sethupathy | All Rights Reserved
+
+</p>
+
+</footer>
+
+<div id="projectModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;">
+<div style="max-width:600px;margin:8% auto;background:#161b22;color:#fff;padding:25px;border-radius:12px;text-align:center;">
+<h2 id="mTitle"></h2>
+<p id="mDesc"></p><br>
+<button onclick="closeProject()" style="padding:10px 20px;">Close</button>
+</div></div>
+
+
+<script>
+// ==========================
+// Sticky Navbar
+// ==========================
+
+window.addEventListener("scroll", () => {
+    const header = document.querySelector("header");
+
+    if (window.scrollY > 50) {
+        header.style.background = "#0d1117";
+        header.style.boxShadow = "0 5px 20px rgba(0,0,0,.5)";
+    } else {
+        header.style.background = "rgba(0,0,0,.5)";
+        header.style.boxShadow = "none";
+    }
+});
+
+// ==========================
+// Active Navigation
+// ==========================
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.clientHeight;
+
+        if (pageYOffset >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") == "#" + current) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+// ==========================
+// Scroll Animation
+// ==========================
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".card,.project,.skills span")
+.forEach(el => observer.observe(el));
+
+// ==========================
+// Typing Effect
+// ==========================
+
+const words = [
+
+    "Aspiring Software Engineer",
+
+    "Python Developer",
+
+    "Web Developer",
+
+    "UI / UX Designer"
+
+];
+
+let wordIndex = 0;
+let letterIndex = 0;
+let currentWord = "";
+let currentLetters = "";
+
+const typing = document.querySelector(".left h2");
+
+function type() {
+
+    if (wordIndex == words.length) {
+
+        wordIndex = 0;
+
+    }
+
+    currentWord = words[wordIndex];
+
+    currentLetters = currentWord.slice(0, ++letterIndex);
+
+    typing.textContent = currentLetters;
+
+    if (currentLetters.length == currentWord.length) {
+
+        wordIndex++;
+
+        letterIndex = 0;
+
+        setTimeout(type,1500);
+
+    }
+
+    else{
+
+        setTimeout(type,120);
+
+    }
+
+}
+
+type();
+
+// ==========================
+// Scroll To Top Button
+// ==========================
+
+const topBtn = document.createElement("button");
+
+topBtn.innerHTML="↑";
+
+topBtn.className="topBtn";
+
+document.body.appendChild(topBtn);
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>400){
+
+topBtn.style.display="block";
+
+}
+
+else{
+
+topBtn.style.display="none";
+
+}
+
+});
+
+topBtn.onclick=()=>{
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+// ==========================
+// Welcome Message
+// ==========================
+
+window.onload=()=>{
+
+console.log("Welcome to Jothiraman Portfolio");
+
+};
+</script>
+
+
+<script>
+function showProject(t,d){
+document.getElementById('mTitle').innerText=t;
+document.getElementById('mDesc').innerText=d;
+document.getElementById('projectModal').style.display='block';
+}
+function closeProject(){document.getElementById('projectModal').style.display='none';}
+</script>
+
+</body>
+</html>
